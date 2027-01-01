@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>حبوبتيييي  | 2027</title>
+  <title>كل سنة وأنتِ طيبة يا حبوبة | 2027</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -52,9 +52,7 @@
       --orb-c: #ca8a04;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     html, body {
       margin: 0;
@@ -73,14 +71,7 @@
       text-align: left;
     }
 
-    #starfield {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-    }
+    #starfield { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
 
     .ambient-orb {
       position: fixed;
@@ -93,32 +84,9 @@
       animation: floatOrb 12s ease-in-out infinite alternate;
     }
 
-    .orb-1 {
-      width: 340px;
-      height: 340px;
-      background: var(--orb-a);
-      top: -80px;
-      right: -80px;
-    }
-
-    .orb-2 {
-      width: 300px;
-      height: 300px;
-      background: var(--orb-b);
-      bottom: 6%;
-      left: -80px;
-      animation-delay: -4s;
-    }
-
-    .orb-3 {
-      width: 240px;
-      height: 240px;
-      background: var(--orb-c);
-      top: 42%;
-      right: 12%;
-      opacity: 0.18;
-      animation-delay: -8s;
-    }
+    .orb-1 { width: 340px; height: 340px; background: var(--orb-a); top: -80px; right: -80px; }
+    .orb-2 { width: 300px; height: 300px; background: var(--orb-b); bottom: 6%; left: -80px; animation-delay: -4s; }
+    .orb-3 { width: 240px; height: 240px; background: var(--orb-c); top: 42%; right: 12%; opacity: 0.18; animation-delay: -8s; }
 
     @keyframes floatOrb {
       from { transform: translate(0, 0) scale(1); }
@@ -152,23 +120,15 @@
       filter: brightness(1.06);
     }
 
-    .glow-btn:active {
-      transform: scale(0.98);
-    }
+    .glow-btn:active { transform: scale(0.98); }
 
-    .fade-in-up {
-      animation: fadeInUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
+    .fade-in-up { animation: fadeInUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
     @keyframes fadeInUp {
       from { opacity: 0; transform: translateY(18px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    .pulse-ring {
-      animation: pulseRing 2.2s ease-in-out infinite;
-    }
-
+    .pulse-ring { animation: pulseRing 2.2s ease-in-out infinite; }
     @keyframes pulseRing {
       0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.35); }
       50% { box-shadow: 0 0 0 12px rgba(251, 191, 36, 0); }
@@ -180,42 +140,20 @@
       animation: blink 1s step-end infinite;
       margin-left: 4px;
     }
+    @keyframes blink { 50% { opacity: 0; } }
 
-    @keyframes blink {
-      50% { opacity: 0; }
-    }
-
-    .wish-pop {
-      animation: wishPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
+    .wish-pop { animation: wishPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
     @keyframes wishPop {
       0% { opacity: 0; transform: scale(0.94) translateY(8px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
 
-    .dodge-zone {
-      position: relative;
-      min-height: 112px;
-    }
+    .dodge-zone { position: relative; min-height: 112px; }
+    #btnNo { transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease; }
+    .stat-card { transition: transform 0.2s ease, border-color 0.2s ease; }
+    .stat-card:hover { transform: translateY(-3px); border-color: rgba(251, 191, 36, 0.45); }
 
-    #btnNo {
-      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
-    }
-
-    .stat-card {
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .stat-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(251, 191, 36, 0.45);
-    }
-
-    .mood-pill {
-      transition: all 0.2s ease;
-    }
-
+    .mood-pill { transition: all 0.2s ease; }
     .mood-pill.active {
       background: linear-gradient(135deg, var(--accent-1) 0%, var(--accent-2) 100%);
       color: #0f172a;
@@ -225,13 +163,11 @@
   </style>
 </head>
 <body data-mood="chill" class="selection:bg-amber-400/30 selection:text-amber-100">
-  <!-- Background layers -->
   <canvas id="starfield" aria-hidden="true"></canvas>
   <div class="ambient-orb orb-1" aria-hidden="true"></div>
   <div class="ambient-orb orb-2" aria-hidden="true"></div>
   <div class="ambient-orb orb-3" aria-hidden="true"></div>
 
-  <!-- Top Utility Bar -->
   <header class="relative z-20 max-w-4xl mx-auto px-4 pt-4 flex items-center justify-between gap-2">
     <div class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-300 glass-card rounded-full px-3.5 py-1.5">
       <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -243,23 +179,15 @@
         <span id="soundIcon">🔊</span>
         <span id="soundLabel">الصوت شغال</span>
       </button>
-      <button id="replayIntroBtn" type="button" class="glass-card rounded-full px-3 py-1.5 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:border-violet-400/50 transition hidden" title="إعادة تشغيل شاشة التحميل">
-        ↻ إعادة
-      </button>
+      <button id="replayIntroBtn" type="button" class="glass-card rounded-full px-3 py-1.5 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:border-violet-400/50 transition hidden" title="إعادة تشغيل شاشة التحميل">↻ إعادة</button>
     </div>
   </header>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900/95 border border-emerald-400/40 text-emerald-200 text-sm font-semibold shadow-2xl opacity-0 pointer-events-none transition-all duration-300">
-    تم النسخ!
-  </div>
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-slate-900/95 border border-emerald-400/40 text-emerald-200 text-sm font-semibold shadow-2xl opacity-0 pointer-events-none transition-all duration-300">تم النسخ!</div>
 
-  <!-- Main Container -->
   <main class="relative z-10 max-w-4xl mx-auto px-4 py-8 sm:py-12">
-    <!-- STAGE 1: Developer Deploy Intro -->
     <section id="introSection" class="min-h-[72vh] flex items-center justify-center">
       <div class="glass-card rounded-3xl w-full max-w-2xl overflow-hidden border border-white/15">
-        <!-- Window Chrome -->
         <div class="flex items-center justify-between px-4 py-3 bg-slate-950/75 border-b border-white/10">
           <div class="flex items-center gap-2">
             <span class="w-3 h-3 rounded-full bg-rose-500"></span>
@@ -270,11 +198,9 @@
           <div class="text-[11px] font-mono-code text-amber-300">v2027.2</div>
         </div>
 
-        <!-- Terminal Output -->
         <div class="p-5 sm:p-8 space-y-4">
           <div class="inline-flex items-center gap-2 rounded-full bg-rose-500/15 border border-rose-400/30 px-3 py-1 text-xs font-bold text-rose-200">
-            <span>📩</span>
-            <span>جاري تحضير الرد الرسمي اللي مش رسمي خالص</span>
+            <span>📩</span><span>جاري تحضير الرد الرسمي اللي مش رسمي خالص</span>
           </div>
 
           <div class="rounded-2xl bg-slate-950/80 border border-white/10 p-4 font-mono-code text-xs sm:text-sm space-y-2.5 leading-relaxed min-h-[172px]" id="terminalLogs">
@@ -282,215 +208,95 @@
           </div>
 
           <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
-            <p class="text-xs sm:text-sm text-slate-300 text-center sm:text-right">
-              معلش بقى، أختك/صاحبتك بتكلم واحد ويب بيلدر.. فـ <span class="text-amber-300 font-bold">"وأنتِ طيبة"</span> لوحدها عيب في حقي 😂
-            </p>
-            <button id="openGiftBtn" type="button" class="glow-btn pulse-ring text-slate-950 font-black text-sm sm:text-base rounded-2xl px-6 py-3 whitespace-nowrap w-full sm:w-auto opacity-60 transition" disabled>
-              بيحمل الرد...
-            </button>
+            <p class="text-xs sm:text-sm text-slate-300 text-center sm:text-right">معلش بقى، إنتِ بتكلمي واحد ويب بيلدر.. فـ <span class="text-amber-300 font-bold">"وأنتِ طيبة"</span> لوحدها عيب في حقي 😂</p>
+            <button id="openGiftBtn" type="button" class="glow-btn pulse-ring text-slate-950 font-black text-sm sm:text-base rounded-2xl px-6 py-3 whitespace-nowrap w-full sm:w-auto opacity-60 transition" disabled>بيحمل الرد...</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- STAGE 2: Main Celebration Experience -->
     <section id="mainContent" class="hidden space-y-6 sm:space-y-8 pb-10">
-      <!-- Mood Switcher -->
       <div class="flex flex-wrap items-center justify-center gap-2 fade-in-up">
         <span class="text-xs font-bold text-slate-400 ml-1">اختاري مود 2027:</span>
-        <button type="button" class="mood-pill active glass-card rounded-full px-4 py-1.5 text-xs sm:text-sm font-extrabold border border-white/15" data-mood-btn="chill">
-          روقان 🌙
-        </button>
-        <button type="button" class="mood-pill glass-card rounded-full px-4 py-1.5 text-xs sm:text-sm font-extrabold text-slate-200 border border-white/15" data-mood-btn="hype">
-          حماس وانطلاق 🔥
-        </button>
-        <button type="button" class="mood-pill glass-card rounded-full px-4 py-1.5 text-xs sm:text-sm font-extrabold text-slate-200 border border-white/15" data-mood-btn="chaos">
-          ضحك وهزار 😂
-        </button>
+        <button type="button" class="mood-pill active glass-card rounded-full px-4 py-1.5 text-xs sm:text-sm font-extrabold border border-white/15" data-mood-btn="chill">روقان 🌙</button>
+        <button type="button" class="mood-pill glass-card rounded-full px-4 py-1.5 text-xs sm:text-sm font-extrabold text-slate-200 border border-white/15" data-mood-btn="hype">حماس وانطلاق 🔥</button>
+        <button type="button" class="mood-pill glass-card rounded-full px-4 py-1.5 text-xs sm:text-sm font-extrabold text-slate-200 border border-white/15" data-mood-btn="chaos">ضحك وهزار 😂</button>
       </div>
 
-      <!-- Hero Celebration Card -->
       <article class="glass-card rounded-3xl p-6 sm:p-10 text-center relative overflow-hidden fade-in-up">
         <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-amber-200 text-xs sm:text-sm font-bold mb-4">
-          <span>🎉</span>
-          <span>أهلاً بـ 2027</span>
-          <span>🎉</span>
+          <span>🎉</span><span>أهلاً بـ 2027</span><span>🎉</span>
         </div>
-
-        <p class="text-xs sm:text-sm text-rose-300 font-semibold mb-2">
-          رداً على جملتك الأسطورية: «كل سنه وانت طيب يا هنوننيييي»
-        </p>
-
-        <h1 class="text-3xl sm:text-5xl font-black leading-tight mb-4">
-          وأنتِ طيبة وبألف خير يا <span class="text-gradient-accent">حبوبة</span>!
-        </h1>
-
-        <p id="heroSubtitle" class="text-slate-200 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto mb-6">
-          كنت ممكن أكتبلك "وانتي طيبة" وتخلص القصة في ثانيتين..
-          بس قلت لا، مدام أنا ويب بيلدر وانتِ قولتيهالي بـ <span class="text-amber-300 font-bold">"يا هنوننيييي"</span> كده،
-          يبقى لازم يتعملك موقع مخصوص تفتحي بيه سنة <span class="font-bold text-violet-300">2027</span> بمزاج عالي!
-        </p>
+        <p class="text-xs sm:text-sm text-rose-300 font-semibold mb-2">رداً على جملتك الأسطورية: «كل سنه وانت طيب يا هنوننيييي»</p>
+        <h1 class="text-3xl sm:text-5xl font-black leading-tight mb-4">وأنتِ طيبة وبألف خير يا <span class="text-gradient-accent">حبوبة</span>!</h1>
+        <p id="heroSubtitle" class="text-slate-200 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto mb-6">كنت ممكن أكتبلك "وانتي طيبة" وتخلص القصة في ثانيتين.. بس قلت لا، مدام أنا ويب بيلدر وانتِ قولتيهالي بـ <span class="text-amber-300 font-bold">"يا هنوننيييي"</span> كده، يبقى لازم يتعملك موقع مخصوص تفتحي بيه سنة <span class="font-bold text-violet-300">2027</span> بمزاج عالي!</p>
 
         <div class="flex flex-wrap items-center justify-center gap-3">
-          <button id="fireworksBtn" type="button" class="glow-btn text-slate-950 font-black rounded-2xl px-6 py-3 text-sm sm:text-base flex items-center gap-2">
-            <span>🎆</span>
-            <span>فجّري الألعاب النارية</span>
-          </button>
-          <button id="heartsBtn" type="button" class="glass-card hover:border-rose-400/50 text-rose-200 font-bold rounded-2xl px-5 py-3 text-sm sm:text-base transition flex items-center gap-2">
-            <span>✨</span>
-            <span>رشّة طاقة رايقة</span>
-          </button>
+          <button id="fireworksBtn" type="button" class="glow-btn text-slate-950 font-black rounded-2xl px-6 py-3 text-sm sm:text-base flex items-center gap-2"><span>🎆</span><span>فجّري الألعاب النارية</span></button>
+          <button id="heartsBtn" type="button" class="glass-card hover:border-rose-400/50 text-rose-200 font-bold rounded-2xl px-5 py-3 text-sm sm:text-base transition flex items-center gap-2"><span>✨</span><span>رشّة طاقة رايقة</span></button>
         </div>
-
-        <p class="text-[11px] sm:text-xs text-slate-400 mt-4">
-          (ملحوظة: دوسي في أي مكان فاضي في الصفحة وشوفي الشغل ✨)
-        </p>
+        <p class="text-[11px] sm:text-xs text-slate-400 mt-4">(ملحوظة: دوسي في أي مكان فاضي في الصفحة وشوفي الشغل ✨)</p>
       </article>
 
-      <!-- Funny 2027 Stats -->
       <section class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 fade-in-up" style="animation-delay: 0.08s">
-        <div class="glass-card stat-card rounded-2xl p-4 text-center">
-          <div class="text-2xl sm:text-3xl font-black text-amber-300 mb-1">100%</div>
-          <div class="text-xs sm:text-sm font-bold text-slate-200">روقان وخفة دم</div>
-          <div class="text-[11px] text-slate-400 font-mono-code mt-1">vibe_check: pass</div>
-        </div>
-
-        <div class="glass-card stat-card rounded-2xl p-4 text-center">
-          <div class="text-2xl sm:text-3xl font-black text-rose-300 mb-1" id="statDays">365</div>
-          <div class="text-xs sm:text-sm font-bold text-slate-200">يوم ضحك وفرفشة</div>
-          <div class="text-[11px] text-slate-400 font-mono-code mt-1">no_stress_plan</div>
-        </div>
-
-        <button id="bugCardBtn" type="button" class="glass-card stat-card rounded-2xl p-4 text-center w-full cursor-pointer">
-          <div class="text-2xl sm:text-3xl font-black text-violet-300 mb-1" id="statBug">404</div>
-          <div class="text-xs sm:text-sm font-bold text-slate-200" id="statBugLabel">نكد ومشاكل مسموحة</div>
-          <div class="text-[11px] text-slate-400 font-mono-code mt-1" id="statBugCode">tap_to_fix</div>
-        </button>
-
-        <div class="glass-card stat-card rounded-2xl p-4 text-center">
-          <div class="text-2xl sm:text-3xl font-black text-emerald-300 mb-1" id="partyClicks">0</div>
-          <div class="text-xs sm:text-sm font-bold text-slate-200">احتفالات أطلقتيها</div>
-          <div class="text-[11px] text-slate-400 font-mono-code mt-1">live_counter</div>
-        </div>
+        <div class="glass-card stat-card rounded-2xl p-4 text-center"><div class="text-2xl sm:text-3xl font-black text-amber-300 mb-1">100%</div><div class="text-xs sm:text-sm font-bold text-slate-200">روقان وخفة دم</div><div class="text-[11px] text-slate-400 font-mono-code mt-1">vibe_check: pass</div></div>
+        <div class="glass-card stat-card rounded-2xl p-4 text-center"><div class="text-2xl sm:text-3xl font-black text-rose-300 mb-1" id="statDays">365</div><div class="text-xs sm:text-sm font-bold text-slate-200">يوم ضحك وفرفشة</div><div class="text-[11px] text-slate-400 font-mono-code mt-1">no_stress_plan</div></div>
+        <button id="bugCardBtn" type="button" class="glass-card stat-card rounded-2xl p-4 text-center w-full cursor-pointer"><div class="text-2xl sm:text-3xl font-black text-violet-300 mb-1" id="statBug">404</div><div class="text-xs sm:text-sm font-bold text-slate-200" id="statBugLabel">نكد ومشاكل مسموحة</div><div class="text-[11px] text-slate-400 font-mono-code mt-1" id="statBugCode">tap_to_fix</div></button>
+        <div class="glass-card stat-card rounded-2xl p-4 text-center"><div class="text-2xl sm:text-3xl font-black text-emerald-300 mb-1" id="partyClicks">0</div><div class="text-xs sm:text-sm font-bold text-slate-200">احتفالات أطلقتيها</div><div class="text-[11px] text-slate-400 font-mono-code mt-1">live_counter</div></div>
       </section>
 
-      <!-- Wish Capsule Generator -->
       <section class="glass-card rounded-3xl p-5 sm:p-8 space-y-5 fade-in-up" style="animation-delay: 0.14s">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h2 class="text-xl sm:text-2xl font-extrabold text-white flex items-center gap-2">
-              <span>🎁</span>
-              <span>كبسولة دعوات هنوني ليكي في 2027</span>
-            </h2>
-            <p class="text-xs sm:text-sm text-slate-400 mt-1">
-              دوسي وشوفي نصيبك من الدعوات الرايقة
-            </p>
-          </div>
-          <span id="wishCounter" class="font-mono-code text-xs bg-white/5 border border-white/10 rounded-full px-3 py-1 text-amber-200 self-start sm:self-auto">
-            1 / 6
-          </span>
+          <div><h2 class="text-xl sm:text-2xl font-extrabold text-white flex items-center gap-2"><span>🎁</span><span>كبسولة دعوات هنوني ليكي في 2027</span></h2><p class="text-xs sm:text-sm text-slate-400 mt-1">دوسي وشوفي نصيبك من الدعوات الرايقة</p></div>
+          <span id="wishCounter" class="font-mono-code text-xs bg-white/5 border border-white/10 rounded-full px-3 py-1 text-amber-200 self-start sm:self-auto">1 / 6</span>
         </div>
-
         <div id="wishBox" class="rounded-2xl bg-slate-950/65 border border-amber-300/25 p-5 sm:p-6 min-h-[120px] flex flex-col justify-center">
           <div class="text-2xl mb-2" id="wishEmoji">🌙</div>
-          <p class="text-base sm:text-xl font-bold text-amber-100 leading-relaxed" id="wishText">
-            يا رب 2027 تبقى سنة رايقة أوي، والبال فيها مرتاح، ومفيش ولا أي توتر أو أوفرثينكينج بعد نص الليل!
-          </p>
-          <p class="text-xs sm:text-sm text-slate-400 mt-2" id="wishTag">
-            — أول دعوة على الماشي
-          </p>
+          <p class="text-base sm:text-xl font-bold text-amber-100 leading-relaxed" id="wishText">يا رب 2027 تبقى سنة رايقة أوي، والبال فيها مرتاح، ومفيش ولا أي توتر أو أوفرثينكينج بعد نص الليل!</p>
+          <p class="text-xs sm:text-sm text-slate-400 mt-2" id="wishTag">— أول دعوة على الماشي</p>
         </div>
-
         <div class="flex flex-wrap items-center gap-3">
-          <button id="nextWishBtn" type="button" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-xl px-5 py-2.5 text-sm transition flex items-center gap-2">
-            <span>🎲</span>
-            <span>هاتي اللي بعده</span>
-          </button>
-          <button id="saveWishBtn" type="button" class="glass-card hover:border-emerald-400/50 text-emerald-200 font-bold rounded-xl px-4 py-2.5 text-sm transition flex items-center gap-2">
-            <span>📋</span>
-            <span>انسخي الدعوة دي</span>
-          </button>
+          <button id="nextWishBtn" type="button" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black rounded-xl px-5 py-2.5 text-sm transition flex items-center gap-2"><span>🎲</span><span>هاتي اللي بعده</span></button>
+          <button id="saveWishBtn" type="button" class="glass-card hover:border-emerald-400/50 text-emerald-200 font-bold rounded-xl px-4 py-2.5 text-sm transition flex items-center gap-2"><span>📋</span><span>انسخي الدعوة دي</span></button>
         </div>
       </section>
 
-      <!-- Playful Rating / Dodging Button Mini-Game -->
       <section class="glass-card rounded-3xl p-5 sm:p-8 text-center space-y-4 fade-in-up" style="animation-delay: 0.2s">
-        <div class="inline-flex items-center gap-1.5 text-xs font-mono-code text-violet-300 bg-violet-500/15 border border-violet-400/30 rounded-full px-3 py-1">
-          <span>honest_review_only</span>
-        </div>
-        <h2 class="text-xl sm:text-2xl font-extrabold text-white">
-          قولي بصراحة يا حبوبة.. إيه الدنيا في الرد ده؟
-        </h2>
-        <p class="text-sm text-slate-300" id="feedbackSubtitle">
-          لكي حرية الاختيار طبعاً.. بس جربي تقربي من الزرار التاني كده 😂
-        </p>
-
+        <div class="inline-flex items-center gap-1.5 text-xs font-mono-code text-violet-300 bg-violet-500/15 border border-violet-400/30 rounded-full px-3 py-1"><span>honest_review_only</span></div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-white">قولي بصراحة يا حبوبة.. إيه الدنيا في الرد ده؟</h2>
+        <p class="text-sm text-slate-300" id="feedbackSubtitle">لكي حرية الاختيار طبعاً.. بس جربي تقربي من الزرار التاني كده 😂</p>
         <div class="dodge-zone flex flex-wrap items-center justify-center gap-4 pt-2" id="dodgeZone">
-          <button id="btnYes" type="button" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black rounded-2xl px-7 py-3.5 text-sm sm:text-base shadow-lg shadow-emerald-500/25 transition hover:scale-105">
-            جامد أوي يا هنوني! 😍
-          </button>
-          <button id="btnNo" type="button" class="bg-slate-800 hover:bg-rose-900/60 border border-white/15 text-slate-200 font-bold rounded-2xl px-6 py-3.5 text-sm sm:text-base">
-            عادي يعني مش واو 😒
-          </button>
+          <button id="btnYes" type="button" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black rounded-2xl px-7 py-3.5 text-sm sm:text-base shadow-lg shadow-emerald-500/25 transition hover:scale-105">جامد أوي يا هنوني! 😍</button>
+          <button id="btnNo" type="button" class="bg-slate-800 hover:bg-rose-900/60 border border-white/15 text-slate-200 font-bold rounded-2xl px-6 py-3.5 text-sm sm:text-base">عادي يعني مش واو 😒</button>
         </div>
-
-        <!-- Unlocked Secret Note -->
         <div id="secretNote" class="hidden rounded-2xl bg-gradient-to-br from-rose-500/15 via-violet-500/15 to-amber-500/15 border border-rose-300/35 p-5 text-right max-w-xl mx-auto wish-pop">
-          <div class="flex items-center gap-2 text-rose-200 font-extrabold text-base mb-2">
-            <span>🔓</span>
-            <span>الرسالة المستخبية اتفتحت!</span>
-          </div>
-          <p class="text-slate-100 text-sm sm:text-base leading-relaxed">
-            كنت عارف إنه هيعجبك 😂❤️ بجد حركة لذيذة منك إنك افتكرتيني وقولتيلي كل سنة وأنت طيب كده،
-            فقلت مينفعش أعديها برسالة عادية وأنا بتاع مواقع أصلاً.
-            سنة <strong>2027</strong> تبقى وش خير عليكي، ودايماً مبسوطة ومرتاحة ومحققة كل اللي نفسك فيه.. ولو احتجتي أي موقع أو مساعدة في أي وقت، اعتبريها خلصانة!
-          </p>
+          <div class="flex items-center gap-2 text-rose-200 font-extrabold text-base mb-2"><span>🔓</span><span>الرسالة المستخبية اتفتحت!</span></div>
+          <p class="text-slate-100 text-sm sm:text-base leading-relaxed">كنت عارف إنه هيعجبك 😂❤️ بجد حركة لذيذة منك إنك افتكرتيني وقولتيلي كل سنة وأنت طيب كده، فقلت مينفعش أعديها برسالة عادية وأنا بتاع مواقع أصلاً. سنة <strong>2027</strong> تبقى وش خير عليكي، ودايماً مبسوطة ومرتاحة ومحققة كل اللي نفسك فيه.. ولو احتجتي أي موقع أو مساعدة في أي وقت، اعتبريها خلصانة!</p>
           <p class="text-amber-300 font-bold text-sm mt-3">— هنوني ✨</p>
         </div>
       </section>
 
-      <!-- Habouba Reply Back Builder -->
       <section class="glass-card rounded-3xl p-5 sm:p-8 space-y-4 fade-in-up" style="animation-delay: 0.25s">
-        <div>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-white flex items-center gap-2">
-            <span>✍️</span>
-            <span>دورك بقى يا حبوبة!</span>
-          </h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-1">
-            اكتبي ردك أو تقييمك للموقع وانسخيه وابعتيه لـ هنوني علطول
-          </p>
-        </div>
-
+        <div><h2 class="text-xl sm:text-2xl font-extrabold text-white flex items-center gap-2"><span>✍️</span><span>دورك بقى يا حبوبة!</span></h2><p class="text-xs sm:text-sm text-slate-400 mt-1">اكتبي ردك أو تقييمك للموقع وانسخيه وابعتيه لـ هنوني علطول</p></div>
         <div class="space-y-3">
           <label for="haboubaInput" class="block text-xs font-bold text-slate-300">كلمة لـ هنوني في 2027:</label>
           <textarea id="haboubaInput" rows="3" placeholder="مثال: بصراحة الموقع طلع جامد أوي يا فنان 😂..." class="w-full rounded-2xl bg-slate-950/70 border border-white/15 focus:border-amber-400/60 focus:outline-none p-4 text-sm sm:text-base text-white placeholder-slate-500 resize-none transition"></textarea>
           <div class="flex flex-wrap items-center gap-3">
-            <button id="copyReplyBtn" type="button" class="glow-btn text-slate-950 font-black rounded-xl px-5 py-2.5 text-sm flex items-center gap-2">
-              <span>📩</span>
-              <span>انسخي الرد لبعتانه لهنوني</span>
-            </button>
-            <button id="randomChallengeBtn" type="button" class="glass-card hover:border-amber-400/40 text-amber-200 font-semibold rounded-xl px-4 py-2.5 text-sm transition">
-              اقترح رد جاهز 💡
-            </button>
+            <button id="copyReplyBtn" type="button" class="glow-btn text-slate-950 font-black rounded-xl px-5 py-2.5 text-sm flex items-center gap-2"><span>📩</span><span>انسخي الرد لبعتانه لهنوني</span></button>
+            <button id="randomChallengeBtn" type="button" class="glass-card hover:border-amber-400/40 text-amber-200 font-semibold rounded-xl px-4 py-2.5 text-sm transition">اقترح رد جاهز 💡</button>
           </div>
         </div>
       </section>
 
-      <!-- Footer -->
       <footer class="text-center pt-2 pb-6 space-y-1.5">
-        <p class="text-xs sm:text-sm text-slate-400">
-          اتعمل مخصوص بـ ☕ وزيادة <span class="font-mono-code text-amber-300">border-radius</span> من <strong class="text-white">هنوني</strong> لـ <strong class="text-rose-300">حبوبة</strong>
-        </p>
-        <p class="font-mono-code text-[11px] text-slate-500">
-          status: live • year: 2027 • way_better_than_whatsapp_text
-        </p>
+        <p class="text-xs sm:text-sm text-slate-400">اتعمل مخصوص بـ ☕ وزيادة <span class="font-mono-code text-amber-300">border-radius</span> من <strong class="text-white">هنوني</strong> لـ <strong class="text-rose-300">حبوبة</strong></p>
+        <p class="font-mono-code text-[11px] text-slate-500">status: live • year: 2027 • way_better_than_whatsapp_text</p>
       </footer>
     </section>
   </main>
 
   <script>
     (function () {
-      // --- State ---
       const state = {
         soundEnabled: true,
         audioCtx: null,
@@ -508,36 +314,12 @@
       };
 
       const wishes = [
-        {
-          emoji: '🌙',
-          text: 'يا رب 2027 تبقى سنة رايقة أوي، والبال فيها مرتاح، ومفيش ولا أي توتر أو أوفرثينكينج بعد نص الليل!',
-          tag: 'أول دعوة على الماشي'
-        },
-        {
-          emoji: '💸',
-          text: 'رزق كتير وفلوس متعرفيش توديها فين، وتشتري كل اللي في الـ Cart من غير ما تفكري مرتين ولا تشوفي الـ Balance.',
-          tag: 'دعوة واقعية جداً'
-        },
-        {
-          emoji: '😂',
-          text: 'ضحك وميمز وكلام خفيف يخلّي السنة دي أخف وأحلى سنة تعدي عليكي من غير أي ملل.',
-          tag: 'أهم حاجة في السنة'
-        },
-        {
-          emoji: '🚀',
-          text: 'كل حاجة نفسك فيها وبتسعي ليها تمشي بسلاسة زي كود نضيف اشتغل من أول Run من غير ولا Error.',
-          tag: 'دعوة بلغة المبرمجين'
-        },
-        {
-          emoji: '🛡️',
-          text: 'تبعدي عن أي حد بيسحب طاقتك أو بيعملك دوشة في دماغك، وميفضلش حواليكي غير الناس اللذيذة اللي شبهك.',
-          tag: 'فايروول 2027'
-        },
-        {
-          emoji: '✨',
-          text: 'والسنة الجاية كمان تفضلي فاكرة تعملي لـ هنوني عيد ميلاد ومناسبات بالطريقة اللذيذة دي عشان نعملك نسخة v2028!',
-          tag: 'تحديث قادم إن شاء الله'
-        }
+        { emoji: '🌙', text: 'يا رب 2027 تبقى سنة رايقة أوي، والبال فيها مرتاح، ومفيش ولا أي توتر أو أوفرثينكينج بعد نص الليل!', tag: 'أول دعوة على الماشي' },
+        { emoji: '💸', text: 'رزق كتير وفلوس متعرفيش توديها فين، وتشتري كل اللي في الـ Cart من غير ما تفكري مرتين ولا تشوفي الـ Balance.', tag: 'دعوة واقعية جداً' },
+        { emoji: '😂', text: 'ضحك وميمز وكلام خفيف يخلّي السنة دي أخف وأحلى سنة تعدي عليكي من غير أي ملل.', tag: 'أهم حاجة في السنة' },
+        { emoji: '🚀', text: 'كل حاجة نفسك فيها وبتسعي ليها تمشي بسلاسة زي كود نضيف اشتغل من أول Run من غير ولا Error.', tag: 'دعوة بلغة المبرمجين' },
+        { emoji: '🛡️', text: 'تبعدي عن أي حد بيسحب طاقتك أو بيعملك دوشة في دماغك، وميفضلش حواليكي غير الناس اللذيذة اللي شبهك.', tag: 'فايروول 2027' },
+        { emoji: '✨', text: 'والسنة الجاية كمان تفضلي فاكرة تعملي لـ هنوني عيد ميلاد ومناسبات بالطريقة اللذيذة دي عشان نعملك نسخة v2028!', tag: 'تحديث قادم إن شاء الله' }
       ];
 
       const noMessages = [
@@ -554,7 +336,6 @@
         'تمام كده رسمي بقيت أحسن ويب بيلدر.. مستنية نسخة 2028 من دلوقتي 🔥'
       ];
 
-      // --- DOM Refs ---
       const introSection = document.getElementById('introSection');
       const mainContent = document.getElementById('mainContent');
       const terminalLogs = document.getElementById('terminalLogs');
@@ -589,31 +370,20 @@
       const randomChallengeBtn = document.getElementById('randomChallengeBtn');
       const toast = document.getElementById('toast');
 
-      // --- Web Audio Gentle Chimes ---
       function ensureAudio() {
         if (!state.audioCtx) {
           const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (AudioContextClass) {
-            state.audioCtx = new AudioContextClass();
-          }
+          if (AudioContextClass) state.audioCtx = new AudioContextClass();
         }
-        if (state.audioCtx && state.audioCtx.state === 'suspended') {
-          state.audioCtx.resume().catch(() => {});
-        }
+        if (state.audioCtx && state.audioCtx.state === 'suspended') state.audioCtx.resume().catch(() => {});
       }
 
       function playChime(type = 'pop') {
         if (!state.soundEnabled) return;
         ensureAudio();
         if (!state.audioCtx) return;
-
         const now = state.audioCtx.currentTime;
-        const notes = type === 'fanfare'
-          ? [523.25, 659.25, 783.99, 1046.5]
-          : type === 'dodge'
-            ? [320, 260]
-            : [659.25, 880];
-
+        const notes = type === 'fanfare' ? [523.25, 659.25, 783.99, 1046.5] : type === 'dodge' ? [320, 260] : [659.25, 880];
         notes.forEach((freq, idx) => {
           const osc = state.audioCtx.createOscillator();
           const gain = state.audioCtx.createGain();
@@ -622,14 +392,11 @@
           gain.gain.setValueAtTime(0.001, now + idx * 0.08);
           gain.gain.exponentialRampToValueAtTime(0.09, now + idx * 0.08 + 0.02);
           gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.28);
-          osc.connect(gain);
-          gain.connect(state.audioCtx.destination);
-          osc.start(now + idx * 0.08);
-          osc.stop(now + idx * 0.08 + 0.3);
+          osc.connect(gain); gain.connect(state.audioCtx.destination);
+          osc.start(now + idx * 0.08); osc.stop(now + idx * 0.08 + 0.3);
         });
       }
 
-      // --- Toast ---
       let toastTimeout = null;
       function showToast(msg) {
         toast.textContent = msg;
@@ -642,34 +409,20 @@
         }, 2300);
       }
 
-      // --- Clipboard Helper ---
       function copyText(text, successMsg) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(() => {
-            showToast(successMsg);
-          }).catch(() => fallbackCopy(text, successMsg));
-        } else {
-          fallbackCopy(text, successMsg);
-        }
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        } else fallbackCopy(text, successMsg);
       }
 
       function fallbackCopy(text, successMsg) {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try {
-          document.execCommand('copy');
-          showToast(successMsg);
-        } catch (e) {
-          showToast('حددي الكلام وانسخيه يدوياً');
-        }
+        const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); showToast(successMsg); }
+        catch (e) { showToast('حددي الكلام وانسخيه يدوياً'); }
         document.body.removeChild(ta);
       }
 
-      // --- Confetti Helpers ---
       function getMoodColors() {
         const mood = document.body.getAttribute('data-mood');
         if (mood === 'hype') return ['#34d399', '#38bdf8', '#f59e0b', '#ffffff'];
@@ -678,10 +431,7 @@
       }
 
       function launchFireworks() {
-        state.partyCount += 1;
-        partyClicksEl.textContent = String(state.partyCount);
-        playChime('fanfare');
-
+        state.partyCount += 1; partyClicksEl.textContent = String(state.partyCount); playChime('fanfare');
         if (typeof confetti === 'function') {
           const colors = getMoodColors();
           confetti({ particleCount: 75, spread: 80, origin: { y: 0.6 }, colors });
@@ -693,35 +443,14 @@
       }
 
       function launchSparkles(xRatio = 0.5, yRatio = 0.5) {
-        state.partyCount += 1;
-        partyClicksEl.textContent = String(state.partyCount);
-        playChime('pop');
-
-        if (typeof confetti === 'function') {
-          confetti({
-            particleCount: 34,
-            spread: 60,
-            origin: { x: xRatio, y: yRatio },
-            colors: getMoodColors()
-          });
-        }
+        state.partyCount += 1; partyClicksEl.textContent = String(state.partyCount); playChime('pop');
+        if (typeof confetti === 'function') confetti({ particleCount: 34, spread: 60, origin: { x: xRatio, y: yRatio }, colors: getMoodColors() });
       }
 
-      // --- Terminal Intro Sequence ---
       function runIntro() {
-        state.introTimerIds.forEach((id) => clearTimeout(id));
-        state.introTimerIds = [];
-
-        introSection.classList.remove('hidden');
-        mainContent.classList.add('hidden');
-        replayIntroBtn.classList.add('hidden');
-
-        openGiftBtn.disabled = true;
-        openGiftBtn.classList.add('opacity-60');
-        openGiftBtn.textContent = 'بيحمل الرد...';
-
-        terminalLogs.innerHTML = '';
-
+        state.introTimerIds.forEach((id) => clearTimeout(id)); state.introTimerIds = [];
+        introSection.classList.remove('hidden'); mainContent.classList.add('hidden'); replayIntroBtn.classList.add('hidden');
+        openGiftBtn.disabled = true; openGiftBtn.classList.add('opacity-60'); openGiftBtn.textContent = 'بيحمل الرد...'; terminalLogs.innerHTML = '';
         const lines = [
           { html: '<span class="text-slate-400">$</span> msg_received --from <span class="text-rose-300">"حبوبة ✨"</span>', delay: 100 },
           { html: '<span class="text-amber-300">text:</span> <span class="text-white">"كل سنه وانت طيب يا هنوننيييي"</span>', delay: 550 },
@@ -729,43 +458,25 @@
           { html: '<span class="text-rose-300">✖ rejected:</span> <span class="text-slate-200">"وأنتِ طيبة" (عادية أوي بصراحة)</span>', delay: 1550 },
           { html: '<span class="text-emerald-300">✔ deployed:</span> <span class="text-slate-100">Custom 2027 Page ready!</span>', delay: 2050 }
         ];
-
         lines.forEach((line, i) => {
           const tid = setTimeout(() => {
-            const p = document.createElement('p');
-            p.innerHTML = line.html;
+            const p = document.createElement('p'); p.innerHTML = line.html;
             if (i === lines.length - 1) p.classList.add('terminal-cursor');
             terminalLogs.appendChild(p);
-          }, line.delay);
-          state.introTimerIds.push(tid);
+          }, line.delay); state.introTimerIds.push(tid);
         });
-
-        const readyId = setTimeout(() => {
-          openGiftBtn.disabled = false;
-          openGiftBtn.classList.remove('opacity-60');
-          openGiftBtn.textContent = 'افتحي الرد يا حبوبة ✨';
-        }, 2200);
+        const readyId = setTimeout(() => { openGiftBtn.disabled = false; openGiftBtn.classList.remove('opacity-60'); openGiftBtn.textContent = 'افتحي الرد يا حبوبة ✨'; }, 2200);
         state.introTimerIds.push(readyId);
       }
 
-      // --- Starfield Background Canvas ---
       const canvas = document.getElementById('starfield');
       const ctx = canvas.getContext('2d');
-      let stars = [];
-      let clickParticles = [];
+      let stars = []; let clickParticles = [];
 
       function resizeCanvas() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
+        canvas.width = window.innerWidth; canvas.height = window.innerHeight;
         const count = Math.min(90, Math.floor((canvas.width * canvas.height) / 14000));
-        stars = Array.from({ length: count }, () => ({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          r: Math.random() * 1.6 + 0.4,
-          alpha: Math.random() * 0.7 + 0.2,
-          speed: Math.random() * 0.015 + 0.005,
-          phase: Math.random() * Math.PI * 2
-        }));
+        stars = Array.from({ length: count }, () => ({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, r: Math.random() * 1.6 + 0.4, alpha: Math.random() * 0.7 + 0.2, speed: Math.random() * 0.015 + 0.005, phase: Math.random() * Math.PI * 2 }));
       }
 
       function spawnClickBurst(x, y) {
@@ -773,190 +484,74 @@
         for (let i = 0; i < 14; i++) {
           const angle = (Math.PI * 2 * i) / 14 + Math.random() * 0.3;
           const speed = Math.random() * 3.5 + 1.5;
-          clickParticles.push({
-            x,
-            y,
-            vx: Math.cos(angle) * speed,
-            vy: Math.sin(angle) * speed,
-            life: 1,
-            color: colors[i % colors.length],
-            size: Math.random() * 2.6 + 1.4
-          });
+          clickParticles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, life: 1, color: colors[i % colors.length], size: Math.random() * 2.6 + 1.4 });
         }
       }
 
       function animateStars(time) {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
-
         for (let i = 0; i < stars.length; i++) {
-          const s = stars[i];
-          const twinkle = 0.5 + 0.5 * Math.sin(time * s.speed * 0.2 + s.phase);
-          ctx.beginPath();
-          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(255, 250, 235, ${s.alpha * twinkle})`;
-          ctx.fill();
+          const s = stars[i]; const twinkle = 0.5 + 0.5 * Math.sin(time * s.speed * 0.2 + s.phase);
+          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fillStyle = `rgba(255, 250, 235, ${s.alpha * twinkle})`; ctx.fill();
         }
-
         clickParticles = clickParticles.filter((p) => p.life > 0.04);
         for (let i = 0; i < clickParticles.length; i++) {
-          const p = clickParticles[i];
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.06;
-          p.life *= 0.93;
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
-          ctx.fillStyle = p.color;
-          ctx.globalAlpha = p.life;
-          ctx.fill();
-          ctx.globalAlpha = 1;
+          const p = clickParticles[i]; p.x += p.vx; p.y += p.vy; p.vy += 0.06; p.life *= 0.93;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2); ctx.fillStyle = p.color; ctx.globalAlpha = p.life; ctx.fill(); ctx.globalAlpha = 1;
         }
-
         requestAnimationFrame(animateStars);
       }
 
-      // --- Render Wish ---
       function renderWish() {
-        const w = wishes[state.wishIndex];
-        wishBox.classList.remove('wish-pop');
-        void wishBox.offsetWidth;
-        wishEmoji.textContent = w.emoji;
-        wishText.textContent = w.text;
-        wishTag.textContent = `— ${w.tag}`;
-        wishCounter.textContent = `${state.wishIndex + 1} / ${wishes.length}`;
-        wishBox.classList.add('wish-pop');
+        const w = wishes[state.wishIndex]; wishBox.classList.remove('wish-pop'); void wishBox.offsetWidth;
+        wishEmoji.textContent = w.emoji; wishText.textContent = w.text; wishTag.textContent = `— ${w.tag}`;
+        wishCounter.textContent = `${state.wishIndex + 1} / ${wishes.length}`; wishBox.classList.add('wish-pop');
       }
 
-      // --- Dodge Button ---
       function dodgeNoButton() {
-        state.noDodgeCount += 1;
-        playChime('dodge');
-
-        const maxShiftX = Math.min(110, dodgeZone.clientWidth / 4);
-        const maxShiftY = 38;
-        const rx = (Math.random() * 2 - 1) * maxShiftX;
-        const ry = (Math.random() * 2 - 1) * maxShiftY;
+        state.noDodgeCount += 1; playChime('dodge');
+        const maxShiftX = Math.min(110, dodgeZone.clientWidth / 4); const maxShiftY = 38;
+        const rx = (Math.random() * 2 - 1) * maxShiftX; const ry = (Math.random() * 2 - 1) * maxShiftY;
         btnNo.style.transform = `translate(${rx.toFixed(0)}px, ${ry.toFixed(0)}px)`;
-
-        const msg = noMessages[(state.noDodgeCount - 1) % noMessages.length];
-        feedbackSubtitle.textContent = msg;
+        feedbackSubtitle.textContent = noMessages[(state.noDodgeCount - 1) % noMessages.length];
       }
 
-      // --- Event Listeners ---
       moodBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
-          const mood = btn.getAttribute('data-mood-btn');
-          document.body.setAttribute('data-mood', mood);
-          moodBtns.forEach((b) => {
-            b.classList.remove('active');
-            b.classList.add('text-slate-200');
-          });
-          btn.classList.add('active');
-          btn.classList.remove('text-slate-200');
-          heroSubtitle.innerHTML = moodSubtitles[mood];
-          launchSparkles(0.5, 0.25);
+          const mood = btn.getAttribute('data-mood-btn'); document.body.setAttribute('data-mood', mood);
+          moodBtns.forEach((b) => { b.classList.remove('active'); b.classList.add('text-slate-200'); });
+          btn.classList.add('active'); btn.classList.remove('text-slate-200'); heroSubtitle.innerHTML = moodSubtitles[mood]; launchSparkles(0.5, 0.25);
         });
       });
 
-      openGiftBtn.addEventListener('click', () => {
-        ensureAudio();
-        introSection.classList.add('hidden');
-        mainContent.classList.remove('hidden');
-        replayIntroBtn.classList.remove('hidden');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        launchFireworks();
-      });
-
-      replayIntroBtn.addEventListener('click', () => {
-        runIntro();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-
-      soundToggle.addEventListener('click', () => {
-        state.soundEnabled = !state.soundEnabled;
-        soundIcon.textContent = state.soundEnabled ? '🔊' : '🔇';
-        soundLabel.textContent = state.soundEnabled ? 'الصوت شغال' : 'الصوت مكتوم';
-      });
-
-      fireworksBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        launchFireworks();
-      });
-
-      heartsBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        launchSparkles(0.5, 0.45);
-        showToast('أحلى طاقة رايقة ليكي في 2027 ✨');
-      });
+      openGiftBtn.addEventListener('click', () => { ensureAudio(); introSection.classList.add('hidden'); mainContent.classList.remove('hidden'); replayIntroBtn.classList.remove('hidden'); window.scrollTo({ top: 0, behavior: 'smooth' }); launchFireworks(); });
+      replayIntroBtn.addEventListener('click', () => { runIntro(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      soundToggle.addEventListener('click', () => { state.soundEnabled = !state.soundEnabled; soundIcon.textContent = state.soundEnabled ? '🔊' : '🔇'; soundLabel.textContent = state.soundEnabled ? 'الصوت شغال' : 'الصوت مكتوم'; });
+      fireworksBtn.addEventListener('click', (e) => { e.stopPropagation(); launchFireworks(); });
+      heartsBtn.addEventListener('click', (e) => { e.stopPropagation(); launchSparkles(0.5, 0.45); showToast('أحلى طاقة رايقة ليكي في 2027 ✨'); });
 
       bugCardBtn.addEventListener('click', () => {
-        state.bugToggled = !state.bugToggled;
-        playChime('pop');
-        if (state.bugToggled) {
-          statBug.textContent = '0';
-          statBugLabel.textContent = 'يا رب صفر نكد';
-          statBugCode.textContent = 'fixed_for_2027';
-        } else {
-          statBug.textContent = '404';
-          statBugLabel.textContent = 'نكد ومشاكل مسموحة';
-          statBugCode.textContent = 'tap_to_fix';
-        }
+        state.bugToggled = !state.bugToggled; playChime('pop');
+        if (state.bugToggled) { statBug.textContent = '0'; statBugLabel.textContent = 'يا رب صفر نكد'; statBugCode.textContent = 'fixed_for_2027'; }
+        else { statBug.textContent = '404'; statBugLabel.textContent = 'نكد ومشاكل مسموحة'; statBugCode.textContent = 'tap_to_fix'; }
       });
 
-      nextWishBtn.addEventListener('click', () => {
-        state.wishIndex = (state.wishIndex + 1) % wishes.length;
-        renderWish();
-        playChime('pop');
-      });
-
-      saveWishBtn.addEventListener('click', () => {
-        const w = wishes[state.wishIndex];
-        copyText(`من رد هنوني لحبوبة 2027: "${w.text}"`, 'تم نسخ الدعوة ✨');
-      });
-
+      nextWishBtn.addEventListener('click', () => { state.wishIndex = (state.wishIndex + 1) % wishes.length; renderWish(); playChime('pop'); });
+      saveWishBtn.addEventListener('click', () => { const w = wishes[state.wishIndex]; copyText(`من رد هنوني لحبوبة 2027: "${w.text}"`, 'تم نسخ الدعوة ✨'); });
       btnNo.addEventListener('mouseenter', dodgeNoButton);
-      btnNo.addEventListener('click', (e) => {
-        e.preventDefault();
-        dodgeNoButton();
-      });
-
-      btnYes.addEventListener('click', () => {
-        secretNote.classList.remove('hidden');
-        btnNo.style.transform = 'translate(0px, 0px)';
-        btnNo.textContent = 'خلاص استسلم 😂';
-        feedbackSubtitle.textContent = 'أيوة كده.. ده الكلام المظبوط! 🎉';
-        launchFireworks();
-      });
-
-      randomChallengeBtn.addEventListener('click', () => {
-        const pick = readyReplies[Math.floor(Math.random() * readyReplies.length)];
-        haboubaInput.value = pick;
-        haboubaInput.focus();
-        playChime('pop');
-      });
-
-      copyReplyBtn.addEventListener('click', () => {
-        const val = haboubaInput.value.trim();
-        const text = val
-          ? `رد حبوبة على موقع 2027 يا هنوني:\n"${val}"`
-          : 'الرد جامد أوي يا هنوني، كل سنة وأنت طيب وبخير في 2027 ✨';
-        copyText(text, 'اتنسخ الرد! ابعتيه لـ هنوني على واتساب 📩');
-      });
+      btnNo.addEventListener('click', (e) => { e.preventDefault(); dodgeNoButton(); });
+      btnYes.addEventListener('click', () => { secretNote.classList.remove('hidden'); btnNo.style.transform = 'translate(0px, 0px)'; btnNo.textContent = 'خلاص استسلم 😂'; feedbackSubtitle.textContent = 'أيوة كده.. ده الكلام المظبوط! 🎉'; launchFireworks(); });
+      randomChallengeBtn.addEventListener('click', () => { const pick = readyReplies[Math.floor(Math.random() * readyReplies.length)]; haboubaInput.value = pick; haboubaInput.focus(); playChime('pop'); });
+      copyReplyBtn.addEventListener('click', () => { const val = haboubaInput.value.trim(); const text = val ? `رد حبوبة على موقع 2027 يا هنوني:\n"${val}"` : 'الرد جامد أوي يا هنوني، كل سنة وأنت طيب وبخير في 2027 ✨'; copyText(text, 'اتنسخ الرد! ابعتيه لـ هنوني على واتساب 📩'); });
 
       document.addEventListener('click', (e) => {
         if (e.target.closest('button, textarea, input, a')) return;
         spawnClickBurst(e.clientX, e.clientY);
-        if (!mainContent.classList.contains('hidden')) {
-          playChime('pop');
-        }
+        if (!mainContent.classList.contains('hidden')) playChime('pop');
       });
 
       window.addEventListener('resize', resizeCanvas);
-
-      // --- Init ---
-      resizeCanvas();
-      requestAnimationFrame(animateStars);
-      runIntro();
+      resizeCanvas(); requestAnimationFrame(animateStars); runIntro();
     })();
   </script>
 </body>
